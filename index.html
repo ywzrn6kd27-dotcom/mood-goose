@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9f7f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mood Goose"><link rel="apple-touch-icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest">
+<title>Mood Goose — daily check-in</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="goose">🪿</span><div><div class="eyebrow">YOUR TINY DAILY CHECK-IN</div><h1>Mood Goose</h1></div></div><div class="date" id="today"></div></header>
+<nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="checkin">Today</button><button class="tab" data-tab="trends">Trends</button><button class="tab" data-tab="extras">My items</button><button class="tab" data-tab="data">Data & info</button></nav>
+<main>
+<section id="checkin" class="panel active">
+<div class="hero"><div><p class="eyebrow">A little check-in, not a report card</p><h2>How have the last two weeks been?</h2><p>Answer based on how often each thing has bothered you. Your answers stay on this device.</p></div><div class="sun">☀️</div></div>
+<div class="notice"><strong>About the timing:</strong> The standard PHQ-9 asks about the <em>last 2 weeks</em>. Filling it in daily is a personal tracking adaptation, not a validated daily test. Daily scores overlap heavily and should not be treated as a diagnosis or a precise day-to-day measure.</div>
+<div id="phqForm" class="question-list"></div>
+<div class="section-head"><div><p class="eyebrow">OPTIONAL EXTRAS</p><h2>Your own little signals</h2></div><span class="pill">Totally optional</span></div>
+<p class="muted">Add your own daily observations in “My items.” These are tracked separately from the PHQ-9 score.</p>
+<div id="extraForm" class="extra-form"></div>
+<button class="primary full" id="saveBtn">Save today’s check-in</button><p class="saved" id="savedMsg" aria-live="polite"></p>
+<div id="safetyBox" class="safety hidden"></div>
+</section>
+<section id="trends" class="panel">
+<div class="section-head"><div><p class="eyebrow">THE BIGGER PICTURE</p><h2>Your trends</h2></div><span class="pill">Saved on this device</span></div>
+<div id="stats" class="stats"></div>
+<div class="card"><h3>PHQ-9 over time</h3><p class="muted small">Each point is the total score for a saved check-in.</p><div id="chart" class="chart"></div><div class="legend"><span class="dot green"></span>Minimal <span class="dot yellow"></span>Mild <span class="dot orange"></span>Moderate <span class="dot coral"></span>Mod. severe <span class="dot red"></span>Severe</div></div>
+<div class="card"><h3>Daily scores</h3><div id="history"></div></div>
+<div class="card"><h3>Optional items over time</h3><div id="extraTrends"></div></div>
+</section>
+<section id="extras" class="panel">
+<div class="section-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2>My daily items</h2></div></div>
+<p>Choose extra things you’d like to notice alongside your check-in. You can add, rename, or archive items at any time—even after you’ve started using Mood Goose. Older entries remain as they were.</p>
+<div class="card"><h3>Add an item</h3><form id="addExtra" class="add-row"><input id="extraName" maxlength="50" placeholder="e.g. Went outside, energy, social time" required><button class="primary" type="submit">Add item</button></form></div>
+<div id="extraList" class="card"></div>
+</section>
+<section id="data" class="panel">
+<div class="section-head"><div><p class="eyebrow">YOUR DATA, YOUR CALL</p><h2>Data & helpful info</h2></div></div>
+<div class="card"><h3>Private by default</h3><p>Mood Goose stores entries in this browser on this device using local storage. Nothing is sent to a server. If you clear website data, entries may be lost. Use the backup buttons below regularly. A downloaded backup may contain sensitive information—keep it somewhere private.</p>
+<div class="button-row"><button class="primary" id="exportBtn">Download backup</button><label class="secondary file-label">Restore backup<input type="file" id="importFile" accept="application/json"></label></div></div>
+<div class="card"><h3>PHQ-9 scoring guide</h3><p>Each of the 9 answers is scored 0–3, for a total of 0–27. Common severity bands are:</p><div class="tier-list"><div><b class="tag green">0–4</b> Minimal</div><div><b class="tag yellow">5–9</b> Mild</div><div><b class="tag orange">10–14</b> Moderate</div><div><b class="tag coral">15–19</b> Moderately severe</div><div><b class="tag red">20–27</b> Severe</div></div><p class="small muted">These bands are screening conventions, not a diagnosis. A clinician considers symptoms, context, functioning, and safety.</p></div>
+<div class="card"><h3>A gentle safety note</h3><p>If you select anything other than “Not at all” for item 9, please consider reaching out to someone you trust or a healthcare professional today. If you may act on thoughts of suicide or are in immediate danger, call emergency services. In the U.S. or Canada, call or text <strong>988</strong> for crisis support. Elsewhere, contact your local crisis service or emergency number.</p></div>
+<div class="card"><h3>About the questionnaire</h3><p>The PHQ-9 is a widely used depression symptom questionnaire. Mood Goose includes its standard nine symptom prompts and response scale. This app is an informal self-tracking tool, not medical care, diagnosis, or a substitute for professional support. Because the standard recall window is two weeks, daily repetition is not the validated administration method.</p></div>
+<div class="card danger-zone"><h3>Reset this app</h3><p>Delete all entries and custom items from this browser. This cannot be undone unless you have a backup.</p><button class="danger" id="resetBtn">Delete all local data</button></div>
+</section>
+</main>
+<footer>Made for gentle noticing. One day at a time. 🪿</footer>
+<script src="app.js"></script>
+</body></html>
